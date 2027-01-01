@@ -1,0 +1,12 @@
+# Prague sprint championship: SR II.4.1, II.4.4 and PP III.8-9.
+missingStart: error
+courseOverlap: error
+firstControlOverlap: warning
+requiredClasses: [
+  D12C, D14C, D16C, D18C, D20C, D21C,
+  H12C, H14C, H16C, H18C, H20C, H21C,
+  Z1, Z2, HDR
+]
+freeStarts: [HDR, "Z*", "T*"]
+intervals:
+  - {exact: 1}

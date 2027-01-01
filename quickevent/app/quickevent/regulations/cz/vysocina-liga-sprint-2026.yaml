@@ -1,0 +1,13 @@
+# Liga Vysociny, daytime sprint: SR 7.1, 7.6, 10.4 and PP 5.4.
+missingStart: error
+courseOverlap: error
+firstControlOverlap: warning
+requiredClasses: [
+  D10F, D10, D12, D14, D16, D18, D20, D21C, D21D, D35, D45, D55, D65, D70,
+  H10F, H10, H12, H14, H16, H18, H20, H21C, H21D, H35, H45, H55, H65, H70,
+  HDR, OPEN-S, OPEN-M
+]
+freeStarts: [HDR, OPEN-S, OPEN-M, "T*"]
+intervals:
+  - {upToEntries: 25, minimum: 2}
+  - {minimum: 1}

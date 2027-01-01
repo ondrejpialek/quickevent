@@ -46,6 +46,10 @@ private:
 public:
 	ClassData(const QVariantMap &data = QVariantMap()) : QVariantMap(data) {}
 	ClassData(const qf::core::sql::Query &q);
+
+	enum class ClashType {None, CourseOverlap, RunnersOverlap};
+	int runsAndVacantCount(bool use_all_maps) const;
+	ClashType clashWith(const ClassData &other, bool use_all_maps) const;
 };
 
 class ClassItem : public QGraphicsRectItem, public IGanttItem
@@ -54,7 +58,7 @@ class ClassItem : public QGraphicsRectItem, public IGanttItem
 private:
 	typedef QGraphicsRectItem Super;
 public:
-	enum class ClashType {None, CourseOverlap, RunnersOverlap};
+	using ClashType = ClassData::ClashType;
 public:
 	ClassItem(QGraphicsItem * parent = nullptr);
 

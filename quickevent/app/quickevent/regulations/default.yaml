@@ -1,0 +1,18 @@
+# Copy this file under a new name before editing. Setup replaces the originals.
+# Checks accept warning, error or off. No particular sport or league is assumed.
+missingStart: warning
+courseOverlap: warning
+firstControlOverlap: warning
+
+# Class names are case sensitive. A trailing * in freeStarts matches a prefix.
+# Free-start names apply only when the class start mode is Auto.
+requiredClasses: []
+freeStarts: []
+
+# Leave empty for no competition interval limit. Times are in minutes.
+# The first matching band wins; count entries, not vacant positions.
+# End with an unbounded band. Use exact instead of minimum for fixed intervals.
+# intervals:
+#   - {upToEntries: 25, minimum: 2}
+#   - {minimum: 1}
+intervals: []

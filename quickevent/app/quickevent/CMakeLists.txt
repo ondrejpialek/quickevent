@@ -26,6 +26,7 @@ add_executable(quickevent
 	plugins/Classes/src/classdocument.cpp
 	plugins/Classes/src/classesplugin.cpp
 	plugins/Classes/src/classestableview.cpp
+	plugins/Classes/src/classvalidation.cpp
 	plugins/Classes/src/classeswidget.cpp
 	plugins/Classes/src/classeswidget.ui
 	plugins/Classes/src/drawing/classitem.cpp
@@ -297,6 +298,40 @@ target_sources(quickevent PRIVATE "${REPORT_TR_SOURCE}")
 
 target_include_directories(quickevent PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(quickevent PUBLIC libquickeventcore libquickeventgui libqfgui libsiut libshviotqt)
+
+find_package(yaml-cpp 0.8 CONFIG QUIET)
+if(NOT yaml-cpp_FOUND)
+	include(FetchContent)
+	if(POLICY CMP0135)
+		cmake_policy(SET CMP0135 NEW)
+	endif()
+	set(YAML_CPP_BUILD_TOOLS OFF CACHE BOOL "")
+	set(YAML_CPP_BUILD_TESTS OFF CACHE BOOL "")
+	set(YAML_BUILD_SHARED_LIBS OFF CACHE BOOL "")
+	# yaml-cpp 0.8 declares a pre-3.5 minimum, which CMake 4 no longer accepts.
+	if(CMAKE_VERSION VERSION_GREATER_EQUAL 4 AND NOT DEFINED CMAKE_POLICY_VERSION_MINIMUM)
+		set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
+	endif()
+	FetchContent_Declare(yaml-cpp
+		URL https://github.com/jbeder/yaml-cpp/archive/refs/tags/0.8.0.tar.gz
+		URL_HASH SHA256=fbe74bbdcee21d656715688706da3c8becfd946d92cd44705cc6098bb23b3a16
+	)
+	FetchContent_MakeAvailable(yaml-cpp)
+endif()
+target_link_libraries(quickevent PRIVATE yaml-cpp::yaml-cpp)
+
+file(GLOB_RECURSE REGULATIONS CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" "regulations/*.yaml")
+foreach(regulation IN LISTS REGULATIONS)
+	configure_file("${regulation}" "${regulation}" COPYONLY)
+endforeach()
+set(QE_DATA_DIR ${CMAKE_INSTALL_BINDIR})
+if(APPLE)
+	set(QE_DATA_DIR quickevent.app/Contents/MacOS)
+endif()
+install(DIRECTORY regulations DESTINATION ${QE_DATA_DIR})
+if(NOT yaml-cpp_FOUND)
+	install(FILES "${yaml-cpp_SOURCE_DIR}/LICENSE" DESTINATION ${QE_DATA_DIR}/licenses RENAME yaml-cpp.txt)
+endif()
 
 # Password of the 'qe' user on a local qxeventd broker; injected by CI from a GitHub secret, never commit it
 set(QX_QE_PASSWORD "" CACHE STRING "Password of the qe user for the local qxeventd broker")

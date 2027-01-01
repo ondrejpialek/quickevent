@@ -82,6 +82,23 @@ For PostgreSQL database connections, you may need to install PostgreSQL client l
 brew install libpq
 ```
 
+### Class validation
+
+In **Classes**, select a stage and choose **Validate** after **Import**. Select a
+YAML file to check the current class table without changing the event or saving
+the selection. The default has no required classes or competition interval limits.
+The Czech sprint examples cover selected 2026 rules, not full compliance.
+
+Copy [default.yaml](quickevent/app/quickevent/regulations/default.yaml) under a
+new name in the `regulations` subfolder of Qt's application data directory
+(`%APPDATA%\quickbox\quickevent\regulations` on Windows). Reopen Validate to
+discover files, including subfolders. Windows Setup always replaces the default;
+**Competition Regulations** also installs or replaces the national examples.
+Portable builds copy missing files on first use.
+
+Building requires yaml-cpp 0.8 or newer. CMake downloads the pinned source
+when a compatible package is not installed.
+
 ### SQLite vs PostgreSQL
 If you do not need to connect to the database simultaneously with multiple computers, you do not have to use a bulky database and opt for the SQLite instead. Event data will be stored as a single file with a _.qbe_ extension. When starting QuickEvent and `Connect to database` dialog will pop up, select `Single file` and choose a working directory where event files will be stored.
 

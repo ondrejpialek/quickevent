@@ -223,19 +223,18 @@ void ClassItem::paint(QPainter *painter, const QStyleOptionGraphicsItem *option,
 	Super::paint(painter, option, widget);
 }
 
+int ClassData::runsAndVacantCount(bool use_all_maps) const
+{
+	const int cnt = runsCount();
+	if(use_all_maps)
+		return qMax(cnt, mapCount());
+	const int vacants = vacantEvery() > 0 ? cnt / vacantEvery() : 0;
+	return vacantsBefore() + cnt + vacants + vacantsAfter();
+}
+
 int ClassItem::runsAndVacantCount() const
 {
-	auto dt = data();
-	int cnt = dt.runsCount();
-	if(ganttScene()->isUseAllMaps()) {
-		int map_cnt = dt.mapCount();
-		cnt = qMax(cnt, map_cnt);
-	}
-	else {
-		int vacants = (dt.vacantEvery() > 0)? cnt / dt.vacantEvery(): 0;
-		cnt = dt.vacantsBefore() + cnt + vacants + dt.vacantsAfter();
-	}
-	return cnt;
+	return data().runsAndVacantCount(ganttScene()->isUseAllMaps());
 }
 
 int ClassItem::durationMin() const
@@ -358,21 +357,24 @@ static_assert(!haveCommonStart({5, 5, 2}, {0, 9, 1}));
 ClassItem::ClashType ClassItem::clashWith(ClassItem *other) const
 {
 	qfLogFuncFrame() << data().className() << "vs" << other->data().className();
-	auto dt = data();
-	auto odt = other->data();
-	int start1 = dt.startTimeMin();
-	int end1 = start1 + durationMin();
-	int start2 = odt.startTimeMin();
-	int end2 = start2 + other->durationMin();
+	return data().clashWith(other->data(), ganttScene()->isUseAllMaps());
+}
+
+ClassData::ClashType ClassData::clashWith(const ClassData &other, bool use_all_maps) const
+{
+	int start1 = startTimeMin();
+	int end1 = start1 + runsAndVacantCount(use_all_maps) * startIntervalMin();
+	int start2 = other.startTimeMin();
+	int end2 = start2 + other.runsAndVacantCount(use_all_maps) * other.startIntervalMin();
 	if(start2 < end1 && end2 > start1) {
 		// overlap
-		if(dt.courseId() == odt.courseId()) {
+		if(courseId() == other.courseId()) {
 			qfDebug() << "\t ret: CourseOverlap";
 			return ClashType::CourseOverlap;
 		}
-		if(dt.firstCode() == odt.firstCode()) {
-			int interval1 = dt.startIntervalMin();
-			int interval2 = odt.startIntervalMin();
+		if(firstCode() == other.firstCode()) {
+			int interval1 = startIntervalMin();
+			int interval2 = other.startIntervalMin();
 			if(haveCommonStart({start1, end1, interval1}, {start2, end2, interval2})) {
 				qfDebug() << "\t ret: 2RunnersOverlap";
 				return ClashType::RunnersOverlap;
