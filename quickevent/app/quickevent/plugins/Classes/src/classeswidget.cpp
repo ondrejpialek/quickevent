@@ -308,6 +308,10 @@ void ClassesWidget::settleDownInPartWidget(::PartWidget *part_widget)
 		a_import->addActionInto(a);
 	}
 
+	auto *validate = new qfw::Action(tr("&Validate"), this);
+	connect(validate, &QAction::triggered, this, &ClassesWidget::validateClasses);
+	part_widget->menuBar()->addAction(validate);
+
 	qfw::ToolBar *main_tb = part_widget->toolBar("main", true);
 	//main_tb->addAction(m_actCommOpen);
 	{
