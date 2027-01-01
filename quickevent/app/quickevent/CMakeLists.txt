@@ -298,6 +298,16 @@ target_sources(quickevent PRIVATE "${REPORT_TR_SOURCE}")
 target_include_directories(quickevent PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(quickevent PUBLIC libquickeventcore libquickeventgui libqfgui libsiut libshviotqt)
 
+file(GLOB_RECURSE REGULATIONS CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" "regulations/*.yaml")
+foreach(regulation IN LISTS REGULATIONS)
+	configure_file("${regulation}" "${regulation}" COPYONLY)
+endforeach()
+if(APPLE)
+	install(DIRECTORY regulations DESTINATION quickevent.app/Contents/MacOS)
+else()
+	install(DIRECTORY regulations DESTINATION ${CMAKE_INSTALL_BINDIR})
+endif()
+
 # Password of the 'qe' user on a local qxeventd broker; injected by CI from a GitHub secret, never commit it
 set(QX_QE_PASSWORD "" CACHE STRING "Password of the qe user for the local qxeventd broker")
 if(QX_QE_PASSWORD)

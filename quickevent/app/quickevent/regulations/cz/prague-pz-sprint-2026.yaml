@@ -1,0 +1,12 @@
+# Prague PZ sprint: SR III.2.1, III.2.7, III.2.9 and PP III.8-9.
+missingStart: error
+courseOverlap: error
+firstControlOverlap: warning
+requiredClasses: [
+  D10C, D12C, D12D, D14C, D14D, D16C, D18C,
+  H10C, H12C, H12D, H14C, H14D, H16C, H18C,
+  Z1, Z2, HDR
+]
+freeStarts: [HDR, "Z*", "T*"]
+intervals:
+  - {minimum: 1}

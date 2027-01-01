@@ -1,5 +1,6 @@
 #define APP_NAME "QuickEvent"
 #define APP_NAME_LOWER "quickevent"
+#define REGULATIONS_DIR "{userappdata}\quickbox\quickevent\regulations"
 #ifndef SUFFIX
 #define SUFFIX ""
 #endif
@@ -21,11 +22,20 @@ Compression=lzma
 SolidCompression=yes
 
 [Tasks]
+Name: regulations; Description: "Competition Regulations"
 Name: desktopicon; Description: {cm:CreateDesktopIcon}; GroupDescription: {cm:AdditionalIcons}; Flags: unchecked
 Name: quicklaunchicon; Description: {cm:CreateQuickLaunchIcon}; GroupDescription: {cm:AdditionalIcons}; Flags: unchecked
 
+[Dirs]
+Name: "{#REGULATIONS_DIR}"
+
 [Files]
-Source: {#BUILD_DIR}\bin\*; DestDir: {app}; Flags: ignoreversion recursesubdirs
+Source: {#BUILD_DIR}\bin\*; Excludes: "\regulations\*"; DestDir: {app}; Flags: ignoreversion recursesubdirs
+; Seed other Windows accounts on first use, including when Setup was elevated as a different user.
+Source: "{#BUILD_DIR}\bin\regulations\default.yaml"; DestDir: "{app}\regulations"; Flags: ignoreversion
+Source: "{#BUILD_DIR}\bin\regulations\*"; Excludes: "\default.yaml"; DestDir: "{app}\regulations"; Tasks: regulations; Flags: ignoreversion recursesubdirs
+Source: "{#BUILD_DIR}\bin\regulations\default.yaml"; DestDir: "{#REGULATIONS_DIR}"; Flags: ignoreversion overwritereadonly uninsneveruninstall
+Source: "{#BUILD_DIR}\bin\regulations\*"; Excludes: "\default.yaml"; DestDir: "{#REGULATIONS_DIR}"; Tasks: regulations; Flags: ignoreversion overwritereadonly recursesubdirs uninsneveruninstall
 
 [Icons]
 Name: {group}\{#APP_NAME}; Filename: {app}\{#APP_NAME_LOWER}.exe

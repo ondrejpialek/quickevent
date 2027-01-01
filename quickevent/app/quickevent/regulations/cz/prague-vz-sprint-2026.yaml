@@ -1,0 +1,12 @@
+# Prague VZ sprint: SR III.3.1, III.3.6 and PP III.8-9.
+missingStart: error
+courseOverlap: error
+firstControlOverlap: warning
+requiredClasses: [
+  D35C, D40C, D45C, D50C, D55C, D60C, D65C, D70C, D75C,
+  H35C, H40C, H45C, H50C, H55C, H60C, H65C, H70C, H75C, H80C,
+  Z1, Z2, HDR
+]
+freeStarts: [HDR, "Z*", "T*"]
+intervals:
+  - {minimum: 1}
